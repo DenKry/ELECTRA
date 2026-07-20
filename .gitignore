@@ -1,0 +1,5 @@
+# virtual env
+.venv/
+
+# model weights (downloaded/generated, kept locally only)
+*.safetensors
