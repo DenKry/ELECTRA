@@ -1,0 +1,11 @@
+accelerate==1.13.0
+datasets==4.8.5
+huggingface_hub==1.14.0
+flash-attn==2.8.3
+omegaconf==2.3.0
+safetensors==0.7.0
+scikit-learn==1.8.0
+torch==2.11.0+cpu
+tqdm==4.67.3
+transformers==5.8.0
+wandb==0.26.1

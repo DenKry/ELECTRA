@@ -1,0 +1,38 @@
+model:
+  discriminator:          "jhu-clsp/mmBERT-small"
+  generator_base:         "jhu-clsp/ettin-encoder-17m"
+  tokenizer:              "jhu-clsp/mmBERT-small"
+  attn_implementation:    "eager"
+  gradient_checkpointing: false
+
+dataset:
+  repo_id:    "denkry/mmbert-pretraining-corpus"
+  streaming:  true
+  text_field: "text"
+  val_size:   10  # min for val loop
+
+training:
+  output_dir:            "output/debug"
+  max_steps:             20
+  per_device_batch:      1
+  gradient_accumulation: 1        # global_batch = 1
+  learning_rate:         2.0e-4
+  weight_decay:          0.01
+  warmup_steps:          5
+  lr_scheduler:          "linear"
+  precision:             "no"     #CPU-friendly//fp32
+  logging_steps:         1
+  save_steps:            9999     # no checkpoints for debug
+  max_seq_length:        128      # shorts seqs for checking
+  mlm_probability:       0.15
+  gradient_clip_val:     1.0
+  filter_bias_wd:        true
+
+electra:
+  rtd_lambda: 50
+
+wandb:
+  project: "mmbert-electra-baltic"
+  entity:  "denyskrysanov-kaunas-university-of-technology"
+  report_to: "none"
+  mode: "disabled"
